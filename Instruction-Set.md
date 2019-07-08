@@ -54,18 +54,18 @@ Conditional Instructions:
 
 		Executes true if the variables have equivalent values, otherwise false.
 
-	GTZ(variable):
+	GTZ(variable, flag):
 
 		Executes true if the variable is greater than zero, otherwise false  If the equality flag is true, this instruction will execute true if the variable is greater than or equal to zero, otherwise false.
 
-	LTZ(variable):
+	LTZ(variable, flag):
 
 		Executes true if the variable is less than zero, otherwise false  If the equality flag is true, this instruction will execute true if the variable is less than or equal to zero, otherwise false.
 
-	GT(variable, variable):
+	GT(variable, variable, flag):
 
 		Executes true if the first variable is greater than the other, otherwise false. If the equality flag is true, this instruction will execute true if the variable is greater than or equal to zero, otherwise false.
 
-	LT(variable, variable):
+	LT(variable, variable, flag):
 
 		Executes true if the first variable is less than the other, otherwise false. If the equality flag is true, this instruction will execute true if the variable is less than or equal to zero, otherwise false.
