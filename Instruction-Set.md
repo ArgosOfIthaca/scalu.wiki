@@ -44,6 +44,11 @@ Register Instructions:
 
 		Computes the absolute value of a variable
 
+	RAND(variable):
+
+		Produces a random number between the minimum and maximum integer
+
+
 Conditional Instructions:
 
 	ZERO(variable):
