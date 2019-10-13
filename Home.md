@@ -1,3 +1,5 @@
+Please note that this wiki is for the old 'cycle' framework. This page will be updated once the 'flat' framework is further developed. 
+
 ## Requirements
 - An installation of scalu
 - A text or code editor you feel comfortable using
