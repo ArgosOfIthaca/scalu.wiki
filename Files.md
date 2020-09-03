@@ -1,3 +1,4 @@
+# Files
 Frequently, Source engine games will automatically execute cfg files with certain names (like listenserver or autoexec). It is useful to be able to hook these files into scalu to know more about the gamestate.
 
 The way this is done in scalu is by linking files to single events.
