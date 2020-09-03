@@ -1,3 +1,5 @@
+This is old documentation and is no longer relevant.
+
 Register Instructions:
 
 	DUMP(variable):
