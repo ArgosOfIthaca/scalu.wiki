@@ -1,6 +1,6 @@
 # Sandboxes
 
-Sandboxes are the basic unit of encapsulation, essentially serving as namespaces. Any service and variable declared in a sandbox is tied to it, and cannot be used in other sandboxes.
+scalu is very concerned with modularity. Scripting in Source has a tradition of sharing, as well as "plug and play"; endusers want scripts that do something, and they do not want to overly concern themselves with integrating that functionality. scalu encapsulates this idea with sandboxes, top-level namespaces that all have their own state and functionality. Unlike other languages, scalu has no concept of a "main" function; sandboxes do not exist in a hierarchy, but rather are all equal, and negotiate when they should run at compile time. This federated approach to namespaces means that endusers can simply copy a script into their scripts folder and the script will automatically integrate itself with other scripts.
 
 ```
 sandbox my_sandbox
