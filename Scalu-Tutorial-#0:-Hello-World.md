@@ -10,7 +10,7 @@ First, we need to declare our top-level sandbox. A sandbox is a top-level namesp
 
 `sandbox my_sandbox`
 
-Now, we need to let the console know what to say. Lets declare a service called `my_service`. Services are similar like functions in other languages; its a little packet of functionality that does something.
+Now, we need to let the console know what to say. Lets declare a service called `my_service`. Services are similar to functions in other languages; its a little packet of functionality that does something.
 
 ```
 sandbox my_sandbox
