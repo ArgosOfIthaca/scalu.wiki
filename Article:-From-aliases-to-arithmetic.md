@@ -32,7 +32,8 @@ c;d //will print hello, hey, hey, hello
 
 Another tool we have is recursion. We can tell an alias to execute itself, and it will obey, even if doing so completely locks up our client.
 
-```alias a "a"
+```
+alias a "a"
 a //continually executes a in a loop. Locks up the engine
 ```
 
