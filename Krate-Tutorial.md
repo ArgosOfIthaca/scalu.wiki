@@ -4,68 +4,68 @@ This framework provides two kinds of sequences
 
 Assignment:
 
-var1;is;var2;assignment_operator1;var3
+`var1;is;var2;assignment_operator1;var3`
 
 Conditional:
 
-if;var1;conditional_operator1;var2
+`if;var1;conditional_operator1;var2`
 
 Suppose I want to calculate 7 + 4 and store the result in a register called p, then *print* that variable to command line. Easy:
 
-p;is;7;plus;4;print
+`p;is;7;plus;4;print`
 
 This will print `11` to the console.
 
 
 Other examples:
 
-a;is;9;minus;3 //answer is 6
+```a;is;9;minus;3 //answer is 6
 a;is;4;copy //copy 4 straight to register a
 d;is;1;or;0 //this is a bitwise operation
 f;is;3;and;17
-c;is;7;not
+c;is;7;not```
 
 These are cool, but they do not affect the "outside" world. This is done with conditional sequences.
 
 
 Suppose I want to call `my_alias` if a is 3, otherwise call `my_other_alias`.
 
-alias true "my_alias"
+```alias true "my_alias"
 alias false "my_other_alias"
-if;a;eq;3
+if;a;eq;3```
 
 This will execute "true" and thus "my_alias" if a is 3, otherwise execute "false" and "my_other_alias". "my_alias" is a conventional alias that can be defined however you like.
 
 Other examples:
 
-if;a;ne;7 //if a is not 7
+```if;a;ne;7 //if a is not 7
 if;a;gt;3 //if a is greater than 3
 if;b;lt;d //if b is less than d
 if;4;gte;15 //if 4 is greater than or equal to 15
-if;f;lte;16 //if f is less than or equal to 16
+if;f;lte;16 //if f is less than or equal to 16```
 
 
 The great thing about krate is that it naturally composes with the established language. Suppose register b represents my current class, for instance. This can be aliased just how you imagine it would be.
 
 Say we want to store the current class in register b:
-
+```
 alias current_class b
 
 alias set_pyro_class "current_class;is;3;copy"
-
+```
 This can be further improved; aliasing a constant is sort of like declaring an enum, like in regular programming!
-
+```
 alias pyro_class 3
 
 alias set_pyro_class "current_class;is;pyro_class;copy"
-
+```
 
 And that's all there is to know!
 
 
 A side note about the print command; for code size reasons, it *only* prints the contents of register p. To print a, we can just write a command like this:
 
-alias print_a "p;is;a;copy;print"
+`alias print_a "p;is;a;copy;print"`
 
 
 Limitations
