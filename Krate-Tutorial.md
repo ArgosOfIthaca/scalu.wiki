@@ -18,31 +18,36 @@ This will print `11` to the console.
 
 
 Other examples:
-
-```a;is;9;minus;3 //answer is 6
+```
+a;is;9;minus;3 //answer is 6
 a;is;4;copy //copy 4 straight to register a
 d;is;1;or;0 //this is a bitwise operation
 f;is;3;and;17
-c;is;7;not```
+c;is;7;not
+```
 
 These are cool, but they do not affect the "outside" world. This is done with conditional sequences.
 
 
 Suppose I want to call `my_alias` if a is 3, otherwise call `my_other_alias`.
 
-```alias true "my_alias"
+```
+alias true "my_alias"
 alias false "my_other_alias"
-if;a;eq;3```
+if;a;eq;3
+```
 
 This will execute "true" and thus "my_alias" if a is 3, otherwise execute "false" and "my_other_alias". "my_alias" is a conventional alias that can be defined however you like.
 
 Other examples:
 
-```if;a;ne;7 //if a is not 7
+```
+if;a;ne;7 //if a is not 7
 if;a;gt;3 //if a is greater than 3
 if;b;lt;d //if b is less than d
 if;4;gte;15 //if 4 is greater than or equal to 15
-if;f;lte;16 //if f is less than or equal to 16```
+if;f;lte;16 //if f is less than or equal to 16
+```
 
 
 The great thing about krate is that it naturally composes with the established language. Suppose register b represents my current class, for instance. This can be aliased just how you imagine it would be.
