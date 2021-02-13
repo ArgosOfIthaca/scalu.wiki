@@ -1,32 +1,58 @@
-Krate is a self-contained way of writing arithmetic scripts in cfg without directly using scalu.
+# Krate
 
-This framework provides two kinds of sequences
+Krate is a 5 bit virtual machine implemented as a configuration file, using scalu. The advantage of this approach is that its incredibly easy to make use of; simply load the VM config in-game, and you're ready to go, no other installations or knowledge necessary.
+
+## Registers
+
+Like many VM's, Krate has a collection of registers where it stores values; these registers are simply labeled `a`,`b`,`c`...though `z`. Each of these registers are 5 bits in size, meaning they can store integers between 0 and 31 inclusive.
+
+You can also simply refer to a constants literally. `$13`, internally, refers to a read-only register with a value of 13.
+
+
+## Sequences
+
+You can interact with Krate through a simple assembly language. There are just two kinds of sequences in this language:
 
 Assignment:
 
-`var1;is;var2;assignment_operator1;var3`
+`reg1;reg2;reg_output;operator`
 
 Conditional:
 
-`if;var1;conditional_operator1;var2`
+`reg1;reg2;operator`
 
-Suppose I want to calculate 7 + 4 and store the result in a register called p, then *print* that variable to command line. Easy:
+### Assignment Sequences
 
-`p;is;7;plus;4;print`
+Suppose I want to calculate 7 + 4 and store the result in a register called z, then *print* that variable to the command line. This is simple:
+
+`$7;$4;z;add;print`
 
 This will print `11` to the console.
 
+A unary operation:
 
-Other examples:
+`unary;$7;z;copy`
+
+The unary command tells krate to skip processing the first argument.
+
+All assignment operators:
 ```
-a;is;9;minus;3 //answer is 6
-a;is;4;copy //copy 4 straight to register a
-d;is;1;or;0 //this is a bitwise operation
-f;is;3;and;17
-c;is;7;not
+Unary:
+
+copy
+not
+
+Binary:
+
+add
+sub
+or
+and
 ```
 
-These are cool, but they do not affect the "outside" world. This is done with conditional sequences.
+These are powerful commands, but they do not affect the "outside" world, they only affect the state inside the Krate VM. You can, however, affect the outside world with conditional sequences.
+
+### Conditional Sequences
 
 
 Suppose I want to call `my_alias` if a is 3, otherwise call `my_other_alias`.
@@ -34,51 +60,49 @@ Suppose I want to call `my_alias` if a is 3, otherwise call `my_other_alias`.
 ```
 alias true "my_alias"
 alias false "my_other_alias"
-if;a;eq;3
+a;$3;eq
 ```
 
-This will execute "true" and thus "my_alias" if a is 3, otherwise execute "false" and "my_other_alias". "my_alias" is a conventional alias that can be defined however you like.
+This will execute "true" and thus "my_alias" if a is 3, otherwise execute "false" and "my_other_alias". "my_alias" and "my_other_alias" are conventional aliases that can be defined however you like.
 
-Other examples:
-
+All conditional operators:
 ```
-if;a;ne;7 //if a is not 7
-if;a;gt;3 //if a is greater than 3
-if;b;lt;d //if b is less than d
-if;4;gte;15 //if 4 is greater than or equal to 15
-if;f;lte;16 //if f is less than or equal to 16
+eq - Equals
+ne - Not Equals
+gt - Greater Than
+lt - Less Than
+gte - Greater Than or Equal
+lte - Less Than or Equal
 ```
 
 
-The great thing about krate is that it naturally composes with the established language. Suppose register b represents my current class, for instance. This can be aliased just how you imagine it would be.
+The great thing about Krate is that it naturally composes with the native configuration language. Suppose register b represents my current class, for instance. This can be aliased just how you imagine it would be.
 
 Say we want to store the current class in register b:
 ```
 alias current_class b
 
-alias set_pyro_class "current_class;is;3;copy"
+alias set_pyro_class "unary;$3;current_class;copy"
 ```
 This can be further improved; aliasing a constant is sort of like declaring an enum, like in regular programming!
 ```
-alias pyro_class 3
+alias pyro_class $3
 
-alias set_pyro_class "current_class;is;pyro_class;copy"
+alias set_pyro_class "unary;pyro_class;current_class;copy"
 ```
 
-And that's all there is to know!
+## Jumps
 
+The `z` register in Krate has a special command called `jump`; this command acts as a fast way of mapping a number to an action without using a lot of `if` statements. This is how the `print` command is implemented! Printing isn't a special part of Krate, anyone can easily recreate it.
 
-A side note about the print command; for code size reasons, it *only* prints the contents of register p. To print a, we can just write a command like this:
+```
+alias %2l "alias jump0 echo 0;alias jump1 echo 1;alias jump2 echo 2;alias jump3 echo 3;alias jump4 echo 4;alias jump5 echo 5;alias jump6 echo 6;alias jump7 echo 7;alias jump8 echo 8;alias jump9 echo 9;alias jump10 echo 10;alias jump11 echo 11;alias jump12 echo 12;alias jump13 echo 13;alias jump14 echo 14;alias jump15 echo 15;alias jump16 echo 16;alias jump17 echo 17;alias jump18 echo 18;alias jump19 echo 19;alias jump20 echo 20;alias jump21 echo 21;alias jump22 echo 22;alias jump23 echo 23;%5du"
 
-`alias print_a "p;is;a;copy;print"`
+alias %5du "alias jump24 echo 24;alias jump25 echo 25;alias jump26 echo 26;alias jump27 echo 27;alias jump28 echo 28;alias jump29 echo 29;alias jump30 echo 30;alias jump31 echo 31;jump"
+```
+As you can see, the print statement exhaustively goes through and assigns every jump possibility to echo a certain number.
 
-
-Limitations
-
-
-In theory, krate's limitations are arbitrary; they mostly involve changing a couple variables in the Python generator script. If you want, you can compile a version of krate with 1000, 64-bit registers and build a very slow, inefficient computer. In practice, this is massively overkill for the extremely light computational needs of config scriptors. krate currently provides 16 registers (labeled a-p) that operate with 5-bit precision (numbers 0-32 can be represented). This seems to be a good middle ground for script writers, as they won't have to worry too much about running out of registers, but also won't have to worry too much about performance issues if they decide to write a complex script. This also keeps the krate config in a size I would deem reasonable
-
-Build
+## Build
 
 krate.py is a python script which generates a scalu script which generates the output config; Python is only involved because scalu does not have a macro system or compile-time facilities to generate all the boilerplate needed to make compiling krate independently viable. After generation, you'll need to remove event prefixes added by scalu to avoid namespace collision (replace '$' with ''). You will also need to delete all instances of the string "delete"; this is because scalu does not allow naming an event with a number as the first character, so getting around this requires prefixing events with a string of letter characters you delete later (replace 'delete' with ''). 
 
