@@ -50,7 +50,7 @@ or
 and
 ```
 
-These are powerful commands, but they do not affect the "outside" world, they only affect the state inside the Krate VM. You can, however, affect the outside world with conditional sequences.
+While useful, these commands don't really affect the "outside" world, they only affect the state inside the Krate VM. You can, however, affect the outside world with conditional sequences.
 
 ### Conditional Sequences
 
