@@ -74,7 +74,7 @@ lt - Less Than
 gte - Greater Than or Equal
 lte - Less Than or Equal
 ```
-
+## Composition
 
 The great thing about Krate is that it naturally composes with the native configuration language. Suppose register b represents my current class, for instance. This can be aliased just how you imagine it would be.
 
