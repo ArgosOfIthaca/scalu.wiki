@@ -6,7 +6,7 @@ Krate is a 5 bit virtual machine implemented as a configuration file, using scal
 
 Like many VM's, Krate has a collection of registers where it stores values; these registers are simply labeled `a`,`b`,`c`...though `z`. Each of these registers are 5 bits in size, meaning they can store integers between 0 and 31 inclusive.
 
-You can also simply refer to a constants literally. `$13`, internally, refers to a read-only register with a value of 13.
+You can also simply refer to constants literally. `$13`, internally, refers to a read-only register with a value of 13.
 
 
 ## Sequences
