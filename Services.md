@@ -60,6 +60,13 @@ else {
 `>=` : greater than or equal to <br>
 `<=` : less than or equal to <br>
 
+## Jump Statements
+Jump statements are a way of quickly jumping to some block of code based on the value of a variable, similar to a switch statement in other languages. Jump statements can have a maximum of 127 different jump blocks. Jump statements do not validate the argument given, meaning an argument greater than the number of available blocks will jump in accordance to its underlying bit representation.
+
+```
+a = 2
+jump (a) { {[echo a is 0] @someotherservice} {[echo a is 1] a = 63} {[echo a is 2]}}
+```
 
 ## Source Calls
 Source calls directly execute engine code.
