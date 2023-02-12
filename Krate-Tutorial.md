@@ -1,6 +1,6 @@
 # Krate
 
-Krate is a 5 bit virtual machine implemented as a configuration file, using scalu. The advantage of this approach is that its incredibly easy to make use of; simply load the VM config in-game, and you're ready to go, no other installations or knowledge necessary.
+[Krate](https://github.com/ArgosOfIthica/scalu/blob/master/examples/krate/scalu.cfg) is a 5 bit virtual machine implemented as a configuration file, using scalu. The advantage of this approach is that its incredibly easy to make use of; simply load the VM config in-game, and you're ready to go, no other installations or knowledge necessary.
 
 ## Registers
 
